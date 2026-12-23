@@ -1,6 +1,8 @@
 /* Obracana książka 360° (karta produktu CzystaKarma). Element: .ck-ksiazka3d z obrazkiem w środku. Klatki k/00–35.webp. */
 (function () {
   if (window.__ckKsiazka3d) return; window.__ckKsiazka3d = 1;
+  /* Shoper wycina z opisu flex, gap, max-width i border-radius, dlatego układ jest tutaj. */
+  var st = document.createElement('style'); st.textContent = '.ck-ksiazka3d{max-width:560px;margin:26px auto 8px!important;border-radius:20px;overflow:hidden;background:#4b36a0}.ck-ksiazka3d img{width:100%!important;height:auto!important;display:block}.ckk-wys{border-radius:12px}.ckk-rzad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin:36px 0!important}.ckk-rzad img{width:100%!important;height:auto!important;border-radius:16px}.ckk-rzad h2{margin-top:0!important}.ckk-odwrot>div:first-child{order:2}@media(max-width:760px){.ckk-rzad{grid-template-columns:minmax(0,1fr);gap:18px}.ckk-odwrot>div:first-child{order:0}}'; document.head.appendChild(st);
   var src = (document.currentScript && document.currentScript.src) || (Array.prototype.slice.call(document.scripts).map(function (s) { return s.src; }).filter(function (s) { return /ksiazka-3d\/ksiazka\.js/.test(s); })[0]) || '';
   var baza = src.replace(/ksiazka\.js.*$/, 'k/'), N = 36;
   function start(o) {
