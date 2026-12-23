@@ -87,15 +87,15 @@
     if (document.querySelector(".cksw-pas")) return;
     var m = miejscePaska();
     if (!m) return;
-    var a = document.createElement(glowna ? "div" : "a");
+    var a = document.createElement(glowna || sklep === "ck" ? "div" : "a");
     a.className = "cksw-pas";
-    if (!glowna) a.href = "/#wysylka-swieta";
+    if (a.tagName === "A") a.href = "/#wysylka-swieta";
     a.innerHTML = tekstPaska();
     m[0].insertBefore(a, m[1]);
   }
 
   function karta() {
-    if (!glowna || document.querySelector(".cksw")) return;
+    if (sklep === "ck" || !glowna || document.querySelector(".cksw")) return; /* CK: od 23.12 bez dużej karty na głównej (decyzja Wiktora), zostaje sam pasek */
     var sec = document.createElement("section");
     sec.className = "cksw";
     sec.id = "wysylka-swieta";

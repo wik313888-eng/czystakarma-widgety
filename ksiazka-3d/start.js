@@ -1,6 +1,6 @@
 /* Książka „Ukryta prawda o karmach” na czystakarma.pl (przez GTM, na wszystkich stronach):
    1) karta książki: układ opisu (Shoper wycina flex, gap, max-width) i obrót 360° w .ck-ksiazka3d (klatki k/00–35.webp),
-   2) strona główna: baner pod hero (.ck-hero2). Od 28.12.2026 12:00 sam zmienia „Wysyłka od…” na „Wysyłka w 24 h”.
+   2) strona główna: baner pod hero i paskiem liczb (.ck-trust-wrap), nad kategoriami. Od 28.12.2026 12:00 sam zmienia „Wysyłka od…” na „Wysyłka w 24 h”.
    Sklep używa Turbo: po kliknięciu strona się nie przeładowuje, a style dodane do <head> znikają, dlatego wszystko rusza od nowa przy turbo:load. */
 (function () {
   if (window.__ckKsiazka) return; window.__ckKsiazka = 1;
@@ -8,7 +8,7 @@
   var baza = src.replace(/start\.js.*$/, ''), N = 36;
   function styl(id, css) { if (document.getElementById(id)) return; var s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); }
   var CSS_K = '.ck-ksiazka3d{max-width:560px;margin:26px auto 8px!important;border-radius:20px;overflow:hidden;background:#4b36a0}.ck-ksiazka3d img{width:100%!important;height:auto!important;display:block}.ckk-wys{border-radius:12px}.ckk-rzad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin:36px 0!important}.ckk-rzad img{width:100%!important;height:auto!important;border-radius:16px}.ckk-rzad h2{margin-top:0!important}.ckk-odwrot>div:first-child{order:2}@media(max-width:760px){.ckk-rzad{grid-template-columns:minmax(0,1fr);gap:18px}.ckk-odwrot>div:first-child{order:0}}';
-  var CSS_B = '.ckkb{position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:360px;margin:28px 0 0;border-radius:24px;overflow:hidden;background:#4b369e;color:#fff!important;text-decoration:none!important}' +
+  var CSS_B = '.ck-hero-text:has(.ckkb){margin-bottom:40px!important}' + '.ckkb{position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:360px;margin:28px 0 0;border-radius:24px;overflow:hidden;background:#4b369e;color:#fff!important;text-decoration:none!important}' +
     '.ckkb,.ckkb *{box-sizing:border-box}.ckkb{font-family:NeulisAlt,sans-serif}.ckkb__t{display:block;position:relative;z-index:1;padding:36px 0 36px 56px}' +
     '.ckkb__n{display:inline-block;background:#ffce3a;color:#2a1c5e;font-size:14px;line-height:1;font-weight:700;padding:8px 14px;border-radius:999px;margin:0 0 16px}' +
     '.ckkb__h{display:block;font-family:NeulisAlt,sans-serif;font-size:40px;line-height:1.1;font-weight:600;color:#fff;margin:0 0 12px}' +
@@ -49,7 +49,8 @@
       '<span class="ckkb__p">Już dostępna w sklepie. Nauczy Cię czytać skład karmy i podpowie, co dołożyć do miski psa i kota.</span>' +
       '<span class="ckkb__w">' + (przed ? 'Wysyłka od poniedziałku, 28 grudnia' : 'Wysyłka w 24 h') + '</span>' +
       '<span class="ckkb__d"><span class="ckkb__b">Zobacz książkę →</span><span class="ckkb__c">79 zł</span></span></span>';
-      h.parentNode.insertBefore(a, h.nextSibling);
+      var l = document.querySelector('.ck-trust-wrap'), po = l && l.parentNode === h.parentNode ? l : h; /* liczby zostają przy słoikach, książka pod nimi */
+      po.parentNode.insertBefore(a, po.nextSibling);
     }
     szerokosc();
   }
