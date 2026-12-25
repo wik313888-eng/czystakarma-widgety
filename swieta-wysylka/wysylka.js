@@ -63,6 +63,7 @@
   }
 
   var sciezka = location.pathname.replace(/\/+$/, "") || "/";
+  /* uwaga: sciezka i glowna są liczone raz; na CK karta na głównej jest wyłączona, więc pasek może zostać na każdej stronie */
   var glowna = sciezka === "/" || sciezka === "/pl" || !!window.__ckGlowna;
 
   function tekstPaska() {
@@ -137,7 +138,28 @@
     lista.forEach(function (x) { x.nodeValue = x.nodeValue.replace(re, nowy); });
   }
 
-  function start() { pasek(); karta(); naglowek(); setTimeout(naglowek, 1500); setTimeout(naglowek, 4000); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  /* „Czas wysyłki: 24 godziny” na karcie, w koszyku i w kroku 2 (napis i wartość są w osobnych elementach) */
+  function czas() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, ogon = "", przed = null, lista = [];
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue.trim();
+      if (!t) continue;
+      if (/(Czas wysyłki:?|Wysyłka w)$/i.test(ogon) && /^(24|48)\s*(h|godz\.?|godziny)$/i.test(t)) lista.push([n, przed]);
+      przed = n;
+      ogon = (ogon + t).slice(-20); /* w koszyku „Czas wysyłki” i „:” to dwa osobne kawałki tekstu */
+    }
+    lista.forEach(function (x) { x[0].nodeValue = "od pon. 28.12"; x[1].nodeValue = x[1].nodeValue.replace(/Wysyłka w\s*$/i, "Wysyłka "); });
+  }
+  function start() { pasek(); karta(); naglowek(); if (etap === "b") czas(); }
+  /* sklep przechodzi między stronami bez przeładowania, a koszyk dorysowuje się później: poprawiamy po każdej zmianie strony */
+  var czeka = 0;
+  function pilnuj() {
+    start();
+    new MutationObserver(function () {
+      if (czeka) return;
+      czeka = setTimeout(function () { czeka = 0; start(); }, 250);
+    }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pilnuj);
+  else pilnuj();
 })();
